@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>2026 KPED Provisional Results</title>
+    <style>
+      :root {
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: #000;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      .card {
+        border: 1px solid #dbe1ea;
+        border-radius: 12px;
+        padding: 20px;
+        background: #fff;
+        box-shadow: 0 1px 4px rgba(16, 24, 40, 0.06);
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 8px 0 18px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.5rem; /* fixed size, no shrinking */
+        letter-spacing: 0.02em;
+      }
+      .top span {
+        flex: 1 1 auto;
+        min-width: 0; /* lets the text wrap instead of overflowing */
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        flex-shrink: 0; /* images never shrink */
+      }
+      .stack {
+        max-width: 380px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .stack input {
+        border-radius: 0;
+        margin: 0;
+        text-align: center;
+      }
+      .stack input + input {
+        border-top: 0;
+        border-radius: 0;
+      }
+      .stack button {
+        justify-content: center;
+        align-self: center;
+        width: auto;
+        font-weight: 400;
+        font-size: 0.85rem;
+        padding: 6px 14px;
+        border-radius: 0;
+        margin: 0;
+      }
+      input {
+        width: 100%;
+        font-size: 1.05rem;
+        padding: 11px 14px;
+        border: 1px solid #b9c3d3;
+        border-radius: 8px;
+        background: #fff;
+        color: #000;
+      }
+      input:focus {
+        outline: 2px solid #0b3d91;
+        border-color: #0b3d91;
+      }
+      .btnrow {
+        text-align: center;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        padding: 8px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: #0b3d91;
+        color: #fff;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #08306f;
+      }
+      button svg {
+        width: 16px;
+        height: 16px;
+      }
+      .err {
+        color: #b42318;
+        margin-top: 12px;
+        font-weight: 500;
+        text-align: center;
+      }
+      .hidden {
+        display: none;
+      }
+      #result {
+        margin-top: 20px;
+        text-transform: uppercase;
+      }
+      #result h2 {
+        margin: 0 0 14px;
+        text-align: center;
+        font-weight: 700;
+        font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+      }
+      .line {
+        margin: 0 0 4px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+      .school {
+        margin: 0 0 12px;
+        font-size: 1.02rem;
+        font-weight: 700;
+      }
+      .mean {
+        margin: 12px 0 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+      .ml {
+        text-transform: none;
+        font-weight: 400;
+      }
+      #result .line,
+      #result .school,
+      #result .mean {
+        text-align: center;
+      }
+      .tablebox {
+        overflow-x: auto;
+        margin-top: 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 300px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+      }
+      th {
+        background: #f3f6fb;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #000;
+      }
+      td.g,
+      th.g {
+        text-align: center;
+      }
+      tbody tr:nth-child(odd) {
+        background: #e0e0e0;
+      }
+      @media print {
+        #search {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1 class="top">
+        <img class="logo" src="download.png" alt="KNEC logo" />
+        <span>THE KENYA NATIONAL EXAMINATION COUNSIL</span>
+        <img
+          class="logo"
+          alt="Kenyan flag"
+          src="data:image/jpeg;base64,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"
+        />
+      </h1>
+      <section id="search" class="card">
+        <div class="stack">
+          <input
+            id="idx"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            aria-label="Index number"
+            placeholder="Type index number here"
+          />
+          <input
+            id="nm"
+            type="text"
+            autocomplete="off"
+            aria-label="Registered name"
+            placeholder="Type your registered name here"
+          />
+          <button id="go" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
+            View Results
+          </button>
+        </div>
+        <div id="err" class="err hidden"></div>
+      </section>
+
+      <section id="result" class="card hidden">
+        <h2>2026 KCSE<br />KENYA NATIONAL EXAMINATIONS COUNCIL</h2>
+        <p class="line"><span id="rIdx"></span> - <span id="rName"></span></p>
+        <p class="school" id="rSchool"></p>
+        <p class="mean">
+          <span class="ml">Mean Grade:</span> <span id="rMean"></span>
+        </p>
+        <div class="tablebox">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Code</th>
+                <th>Subject</th>
+                <th class="g">Grade</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      var DATA = {
+        "07201128065": {
+          name: "MBUTHIA PERPETUAL WAHITO",
+          school: "Pioneer Secondary School",
+          subjects: [
+            ["101", "English", "C+"],
+            ["102", "Kiswahili", "C+"],
+            ["121", "Mathematics", "B-"],
+            ["231", "Biology", "C+"],
+            ["233", "Chemistry", "C+"],
+            ["312", "Geography", "C+"],
+            ["313", "Christian Religious Education", "B-"],
+            ["565", "Business Studies", "B+"],
+          ],
+          mean: "B-",
+        },
+        30544102009: {
+          name: "MBUTHIA ZAVERIAL MACHIRA",
+          school: "MARY MOTHER OF GRACE BOYS’ SECONDARY",
+          subjects: [
+            ["101", "English", "B-"],
+            ["121", "Mathematics", "B-"],
+            ["102", "Kiswahili", "B-"],
+            ["231", "Biology", "B"],
+            ["233", "Chemistry", "B-"],
+            ["311", "History", "B-"],
+            ["313", "Christian Religious Education", "B"],
+            ["443", "Agriculture", "A-"],
+          ],
+          mean: "B+",
+        },
+        305441102035: {
+          name: "KING'ORI TITUS KAMUTU",
+          school: "MARY MOTHER OF GRACE BOYS’ SECONDARY",
+          subjects: [
+            ["101", "English", "A-"],
+            ["102", "Kiswahili", "A"],
+            ["121", "Mathematics", "A"],
+            ["231", "Biology", "B+"],
+            ["232", "Physics", "A-"],
+            ["233", "Chemistry", "A"],
+            ["313", "Christian Religious Education", "B+"],
+            ["443", "Agriculture", "B"],
+          ],
+          mean: "A-",
+        },
+      };
+      var $ = function (id) {
+        return document.getElementById(id);
+      };
+      function fmt(g) {
+        if (!g) return g;
+        if (g.slice(-1) === "+") return g + " (PLUS)";
+        if (g.slice(-1) === "-") return g + " (MINUS)";
+        return g + " (PLAIN)";
+      }
+      function norm(s) {
+        return s.toUpperCase().replace(/[^A-Z]/g, "");
+      }
+      function fail(msg) {
+        $("result").classList.add("hidden");
+        $("err").textContent = msg;
+        $("err").classList.remove("hidden");
+      }
+      function show() {
+        var key = $("idx").value.replace(/\s+/g, "");
+        var nm = $("nm").value;
+        if (!key || !nm.trim()) {
+          fail("Please enter both your index number and registered name.");
+          return;
+        }
+        var r = DATA[key];
+        if (!r || norm(r.name) !== norm(nm)) {
+          fail(
+            "No results found. Please check your index number and registered name.",
+          );
+          return;
+        }
+        $("err").classList.add("hidden");
+        $("rIdx").textContent = key;
+        $("rName").textContent = r.name;
+        $("rSchool").textContent = r.school;
+        $("rSchool").classList.toggle("hidden", !r.school);
+        $("rMean").textContent = fmt(r.mean) || "\u2014";
+        var tb = $("rows");
+        tb.innerHTML = "";
+        r.subjects.forEach(function (s, n) {
+          var tr = document.createElement("tr");
+          [n + 1, s[0], s[1], fmt(s[2])].forEach(function (v, i) {
+            var td = document.createElement("td");
+            td.textContent = v;
+            if (i === 3) {
+              td.className = "g";
+              td.style.fontWeight = "700";
+            }
+            tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+        $("result").classList.remove("hidden");
+        $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      $("go").addEventListener("click", show);
+      ["idx", "nm"].forEach(function (id) {
+        $(id).addEventListener("keydown", function (e) {
+          if (e.key === "Enter") show();
+        });
+      });
+    </script>
+  </body>
+</html>
